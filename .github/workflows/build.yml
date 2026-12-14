@@ -6,9 +6,9 @@ on:
 jobs:
   build:
     # 注意：默认给的是最新的 M1 芯片机器，排队极长
-    #runs-on: macos-latest
+    runs-on: macos-latest
     # 注意：而 macos-13 是 Intel 芯片的机器，通常排队的人少一点，跑得也稳定
-    runs-on: macos-13
+    #runs-on: macos-13
     
     steps:
     - name: Checkout code
