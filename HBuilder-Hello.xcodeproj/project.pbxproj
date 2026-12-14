@@ -378,7 +378,8 @@
 					"$(inherited)",
 					"-ObjC",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dcloud.XXX;
+				/*PRODUCT_BUNDLE_IDENTIFIER = com.dcloud.XXX;*/
+				PRODUCT_BUNDLE_IDENTIFIER = app.badger212.aries5602;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "a7e03077-46db-4b91-b0c4-20fd613c1e14";
 				PROVISIONING_PROFILE_SPECIFIER = wildcard;
@@ -437,7 +438,8 @@
 					"$(inherited)",
 					"-ObjC",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = io.dcloud.HBuilder;
+				/*PRODUCT_BUNDLE_IDENTIFIER = io.dcloud.HBuilder;*/
+				PRODUCT_BUNDLE_IDENTIFIER = app.badger212.aries5602;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
