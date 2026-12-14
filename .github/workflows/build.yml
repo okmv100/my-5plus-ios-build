@@ -20,9 +20,9 @@ jobs:
         echo -n "$IOS_P12_BASE64" | base64 --decode > cert.p12
         echo -n "$IOS_PROVISIONING_PROFILE_BASE64" | base64 --decode > profile.mobileprovision
         
-        # 强行用密码 1 把 p12 解开，转换成无密码格式，彻底绕开苹果的验证
+        # 强行用密码 1 解开 p12，并强制使用苹果兼容的旧版加密算法（legacy + sha1）重新打包
         openssl pkcs12 -in cert.p12 -passin pass:1 -nodes -out temp.pem
-        openssl pkcs12 -export -in temp.pem -out cert_new.p12 -passout pass:
+        openssl pkcs12 -export -in temp.pem -out cert_new.p12 -passout pass: -legacy -macalg sha1
         
         # 创建钥匙串并导入新证书
         security create-keychain -p actions temp.keychain
