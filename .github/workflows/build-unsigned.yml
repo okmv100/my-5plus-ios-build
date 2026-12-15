@@ -1,0 +1,52 @@
+name: Build unsigned 5+App IPA
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Pod install
+        run: |
+          # 当前就是 SDK 根目录，根目录有 Podfile
+          pod install --repo-update
+
+      - name: 编译（关闭签名）
+        run: |
+          xcodebuild \
+            -workspace HBuilder-Hello.xcworkspace \
+            -scheme HBuilder-Hello \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            SKIP_INSTALL=NO
+
+      - name: 查找 .app
+        id: find_app
+        run: |
+          APP=$(find ./build/Release-iphoneos -name "*.app" | head -n 1)
+          echo "app_path=$APP" >> $GITHUB_OUTPUT
+
+      - name: 打包无签名 ipa
+        run: |
+          APP="${{ steps.find_app.outputs.app_path }}"
+          mkdir -p Payload
+          cp -r "$APP" Payload/
+          zip -r unsigned-app.ipa Payload
+          rm -rf Payload
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: unsigned-app.ipa
