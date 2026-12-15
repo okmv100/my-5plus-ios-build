@@ -1,2 +1,28 @@
-- name: 解压 zip
-  run: unzip 3040.zip -d ./sdk
+name: build-unsigned
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: true
+
+      - name: 解压 3040.zip
+        run: unzip 3040.zip -d ./sdk
+
+      - name: 配置 git 身份
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: 提交解压文件
+        run: |
+          git add ./sdk
+          git commit -m "auto unzip 3040.zip to sdk"
+          git push origin main
